@@ -16,10 +16,13 @@ $stmt = $pdo->prepare("SELECT COUNT(*) AS resolved FROM complaints WHERE user_id
 $stmt->execute([$_SESSION['user_id']]);
 $resolved = $stmt->fetch()['resolved'];
 ?>
-<h2>Welcome, <?php echo htmlspecialchars($_SESSION['student_name']); ?></h2>
+<h2><span data-i18n="welcome">Welcome</span>, <?php echo htmlspecialchars($_SESSION['student_name']); ?></h2>
 <div class="stats">
-    <div class="stat-card">Total Complaints: <?php echo $total; ?></div>
-    <div class="stat-card">Pending: <?php echo $pending; ?></div>
-    <div class="stat-card">Resolved: <?php echo $resolved; ?></div>
+    <div class="stat-card"><span data-i18n="total_complaints">Total Complaints</span>: <?php echo $total; ?></div>
+    <div class="stat-card"><span data-i18n="pending">Pending</span>: <?php echo $pending; ?></div>
+    <div class="stat-card"><span data-i18n="resolved">Resolved</span>: <?php echo $resolved; ?></div>
 </div>
+<p style="margin-top:20px;">
+    <a href="delete_account.php" class="btn small danger" data-i18n="delete_account">Delete Account</a>
+</p>
 <?php include '../includes/footer.php'; ?>

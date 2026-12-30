@@ -27,14 +27,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<h2>Student Registration</h2>
+<h2 data-i18n="register_title">Student Registration</h2>
 <?php if ($error): ?><p class="error"><?php echo htmlspecialchars($error); ?></p><?php endif; ?>
 <form method="POST" class="card">
-    <label>Name <input type="text" name="student_name" required></label>
-    <label>Email <input type="email" name="student_email" required></label>
-    <label>Password <input type="password" name="password" required></label>
-    <label>Room Number <input type="text" name="room_number" required></label>
-    <label>Phone <input type="text" name="phone_number"></label>
-    <button type="submit" class="btn">Register</button>
+    <label><span data-i18n="name">Name</span>
+        <input type="text" name="student_name" required>
+    </label>
+    <label><span data-i18n="email">Email</span>
+        <input type="email" name="student_email" required>
+    </label>
+    <label><span data-i18n="password">Password</span>
+        <input type="password" name="password" required>
+    </label>
+    <label><span data-i18n="room_number">Room Number</span>
+        <input type="text" name="room_number" required>
+    </label>
+    <label><span data-i18n="phone">Phone</span>
+        <input type="text" name="phone_number">
+    </label>
+    <button type="submit" class="btn" data-i18n="btn_register">Register</button>
 </form>
 <?php include 'includes/footer.php'; ?>

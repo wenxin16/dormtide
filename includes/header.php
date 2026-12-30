@@ -3,7 +3,6 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Detect base URL dynamically so it works whether folder is /dormtide or root
 $base = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 if (strpos($_SERVER['SCRIPT_NAME'], '/student/') !== false || strpos($_SERVER['SCRIPT_NAME'], '/admin/') !== false) {
     $base = dirname($base);
@@ -17,8 +16,6 @@ $base = ($base === '/' || $base === '\\' || $base === '.') ? '' : $base;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DormTide | Hostel Maintenance Management</title>
     <link rel="stylesheet" href="<?php echo $base; ?>/assets/css/style.css">
-
-    <!-- Apply saved theme & language before page renders (prevents flash) -->
     <script>
         (function () {
             if (localStorage.getItem('dormtide-theme') === 'dark') {
@@ -30,7 +27,10 @@ $base = ($base === '/' || $base === '\\' || $base === '.') ? '' : $base;
 <body>
 <header class="topbar">
     <div class="brand">
-        <a href="<?php echo $base; ?>/index.php" style="color:#fff; text-decoration:none;">DormTide</a>
+        <a href="<?php echo $base; ?>/index.php">
+            <img src="<?php echo $base; ?>/assets/img/logo-light.png" alt="DormTide" class="logo-light">
+            <img src="<?php echo $base; ?>/assets/img/logo-dark.png" alt="DormTide" class="logo-dark">
+        </a>
     </div>
 
     <nav class="nav-links">
@@ -55,13 +55,10 @@ $base = ($base === '/' || $base === '\\' || $base === '.') ? '' : $base;
     </nav>
 
     <div class="header-controls">
-        <!-- Dark Mode Toggle -->
-        <button type="button" class="btn small secondary" onclick="toggleTheme()" title="Toggle Dark Mode">
+        <button type="button" class="btn small secondary" onclick="toggleTheme()">
             🌙 <span data-i18n="theme">Theme</span>
         </button>
-
-        <!-- Language Selector -->
-        <select class="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
+        <select class="lang-select" onchange="changeLanguage(this.value)">
             <option value="en">English</option>
             <option value="ms">Bahasa Melayu</option>
             <option value="zh">中文</option>

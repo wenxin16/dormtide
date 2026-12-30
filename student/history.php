@@ -8,9 +8,16 @@ $stmt = $pdo->prepare("SELECT c.*, cat.category_name FROM complaints c JOIN cate
 $stmt->execute([$_SESSION['user_id']]);
 $complaints = $stmt->fetchAll();
 ?>
-<h2>Maintenance History</h2>
+<h2 data-i18n="history_title">Maintenance History</h2>
 <table class="table">
-    <tr><th>Tracking No</th><th>Title</th><th>Location</th><th>Status</th><th>Resolved At</th><th>Action</th></tr>
+    <tr>
+        <th data-i18n="tracking_no">Tracking No</th>
+        <th data-i18n="title">Title</th>
+        <th data-i18n="location">Location (Block / Room)</th>
+        <th data-i18n="status">Status</th>
+        <th data-i18n="resolved_at">Resolved At</th>
+        <th data-i18n="action">Action</th>
+    </tr>
     <?php foreach ($complaints as $c): ?>
         <tr>
             <td><?php echo htmlspecialchars($c['tracking_number']); ?></td>
@@ -20,7 +27,7 @@ $complaints = $stmt->fetchAll();
             <td><?php echo $c['resolved_at'] ?? '-'; ?></td>
             <td>
                 <?php if ($c['status'] === 'Resolved'): ?>
-                    <a class="btn small" href="feedback.php?complaint_id=<?php echo $c['complaint_id']; ?>">Give Feedback</a>
+                    <a class="btn small" href="feedback.php?complaint_id=<?php echo $c['complaint_id']; ?>" data-i18n="give_feedback">Give Feedback</a>
                 <?php else: ?>
                     -
                 <?php endif; ?>

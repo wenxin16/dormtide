@@ -8,9 +8,16 @@ $stmt = $pdo->prepare("SELECT c.*, cat.category_name FROM complaints c JOIN cate
 $stmt->execute([$_SESSION['user_id']]);
 $complaints = $stmt->fetchAll();
 ?>
-<h2>Track My Complaints</h2>
+<h2 data-i18n="track_title">Track My Complaints</h2>
 <table class="table">
-    <tr><th>Tracking No</th><th>Title</th><th>Category</th><th>Status</th><th>Urgency</th><th>Submitted</th></tr>
+    <tr>
+        <th data-i18n="tracking_no">Tracking No</th>
+        <th data-i18n="title">Title</th>
+        <th data-i18n="category">Category</th>
+        <th data-i18n="status">Status</th>
+        <th data-i18n="urgency">Urgency</th>
+        <th data-i18n="submitted">Submitted</th>
+    </tr>
     <?php foreach ($complaints as $c): ?>
         <tr>
             <td><?php echo htmlspecialchars($c['tracking_number']); ?></td>

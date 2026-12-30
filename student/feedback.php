@@ -23,10 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     echo '<p class="success">Thank you for your feedback.</p>';
 }
 ?>
-<h2>Feedback for <?php echo htmlspecialchars($complaint['tracking_number']); ?></h2>
+<h2><span data-i18n="feedback_title">Feedback</span> - <?php echo htmlspecialchars($complaint['tracking_number']); ?></h2>
 <form method="POST" class="card">
-    <label>Rating (1-5) <input type="number" name="rating" min="1" max="5" required></label>
-    <label>Comments <textarea name="comments" rows="4"></textarea></label>
-    <button type="submit" class="btn">Submit Feedback</button>
+    <label><span data-i18n="rating">Rating (1-5)</span>
+        <input type="number" name="rating" min="1" max="5" required>
+    </label>
+    <label><span data-i18n="comments">Comments</span>
+        <textarea name="comments" rows="4"></textarea>
+    </label>
+    <button type="submit" class="btn" data-i18n="btn_feedback">Submit Feedback</button>
 </form>
 <?php include '../includes/footer.php'; ?>
